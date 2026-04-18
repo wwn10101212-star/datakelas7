@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChatBot Kelas VII</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #edf1f7;
+      padding: 30px;
+      text-align: center;
+    }
+    h1 {
+      color: #3a3d74;
+    }
+    input[type="text"] {
+      width: 60%;
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border: 1px solid #667eea;
+      box-shadow: 0 0 5px #667eea;
+    }
+    input[type="file"] {
+      margin-top: 20px;
+    }
+    .image-preview {
+      margin-top: 20px;
+      max-width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .description {
+      margin-top: 20px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      display: none;
+      text-align: left;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Data Peserta Didik</h1>
+
+  <input type="text" id="search" placeholder="Cari nama peserta didik..." oninput="searchStudent()" />
+  
+  <div class="description" id="searchResult"></div>
+
+  <h3>Atau upload foto peserta didik</h3>
+  <input type="file" accept="image/*" onchange="handleImageUpload(event)" />
+  <br />
+  <img id="preview" class="image-preview" style="display:none;" />
+  <div class="description" id="imageResult"></div>
+
+  <script>
+    const studentData = {
+      "videl": "Videl adalah pemain bola",
+      "aurel": "Aurel adalah murid kelas 7 di SMP 5 Mori Atas",
+      "putra": "Putra adalah pemain bola dari club Tumbuk FC",
+      "tio": "Tio adalah kiper dari klub Tumbuk FC",
+      "glifen": "Glifen adalah peserta didik kelas VII di SMPN 5 Mori Atas",
+      "karisa": "Karisa adalah pemain voli nomor punggung 11",
+      "inesha": "Inesha adalah anak wali Ibu Christa",
+      "ray": "Ray adalah gelandang dari club Tumbuk FC",
+      "tika": "Tika adalah siswa SMPN 5 Mori Atas, umur 13 tahun",
+      "tritosan": "Tritosan adalah pemain bola dari SMPN 5 Mori Atas",
+      "sahra": "Sahra adalah anak perempuan yang punya saudara kembar",
+      "sahron": "Sahron adalah seorang yang suka main HP"
+    };
+
+    function searchStudent() {
+      const input = document.getElementById("search").value.toLowerCase().trim();
+      const resultBox = document.getElementById("searchResult");
+
+      if (input === "") {
+        resultBox.style.display = "none";
+        return;
+      }
+
+      let found = false;
+
+      for (let key in studentData) {
+        if (input.includes(key)) {
+          resultBox.innerHTML = studentData[key];
+          resultBox.style.display = "block";
+          found = true;
+          break;
+        }
+      }
+
+      if (!found) {
+        resultBox.innerHTML = "Data tidak ditemukan.";
+        resultBox.style.display = "block";
+      }
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      const preview = document.getElementById("preview");
+      const resultBox = document.getElementById("imageResult");
+
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        preview.src = e.target.result;
+        preview.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+
+      const fileName = file.name.toLowerCase();
+
+      let found = false;
+
+      for (let key in studentData) {
+        if (fileName.includes(key)) {
+          resultBox.innerHTML = studentData[key];
+          resultBox.style.display = "block";
+          found = true;
+          break;
+        }
+      }
+
+      if (!found) {
+        resultBox.innerHTML = "Nama file tidak dikenali.";
+        resultBox.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
